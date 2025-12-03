@@ -1,0 +1,5 @@
+{
+  "name": "AI-Job-Match",
+  "description": "A smart resume analyzer that compares your resume (PDF) against job descriptions using Gemini 2.5 multimodal capabilities to identify skill gaps and provide an ATS score.",
+  "requestFramePermissions": []
+}

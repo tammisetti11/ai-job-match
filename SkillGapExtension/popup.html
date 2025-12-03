@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGap AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20"
+                        fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </div>
+                <h1>SkillGap AI</h1>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <button id="tabMatch" class="tab-btn" data-active="true">Match</button>
+            <button id="tabProfile" class="tab-btn" data-active="false">Profile</button>
+        </div>
+    </header>
+
+    <!-- Resume Info Bar (Visible in Match Tab) -->
+    <div id="resumeBar" class="resume-bar hidden">
+        <span class="resume-label">Analyzing using:</span>
+        <span id="activeResumeName" class="resume-name-tag">Loading...</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+        <!-- MATCH TAB -->
+        <div id="viewMatch" class="view-section animate-fade-in">
+
+            <!-- Empty State -->
+            <div id="noProfileState" class="empty-state hidden">
+                <div class="icon-circle">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                </div>
+                <h3>No Resume Profile</h3>
+                <p>Upload your resume in the Profile tab to start analyzing job matches.</p>
+                <button id="goToProfileBtn" class="btn-primary">Set Up Profile</button>
+            </div>
+
+            <!-- Analysis State -->
+            <div id="analysisState" class="hidden">
+
+                <!-- Loading Overlay -->
+                <div id="loadingAnalysis" class="loading-state hidden">
+                    <div class="spinner"></div>
+                    <p id="loadingText">Scanning page...</p>
+                </div>
+
+                <!-- Gauge Section -->
+                <div id="gaugeSection" class="gauge-container">
+                    <div class="gauge-wrapper">
+                        <svg viewBox="0 0 36 36" class="gauge-svg">
+                            <path class="gauge-bg"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="gaugePath" class="gauge-value" stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="gauge-center-content">
+                            <span id="scoreValue">--</span>
+                            <span class="percentage-symbol">%</span>
+                        </div>
+                    </div>
+
+                    <div class="status-text">
+                        <h2 id="scoreTextDescription">Ready to Analyze</h2>
+                        <p id="jobTitleDisplay">Matches based on your profile</p>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="analysisContent" class="hidden animate-fade-in">
+                    <div class="action-row">
+                        <span class="section-label">High Impact & Semantic Skills</span>
+                        <button id="copyMissingBtn" class="btn-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                            Copy Missing
+                        </button>
+                    </div>
+
+                    <!-- Unified Keywords List -->
+                    <div id="keywordsList" class="keywords-grid">
+                        <!-- JS Injected Pills -->
+                    </div>
+
+                    <button id="reAnalyzeBtn" class="btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        Rescan Page
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE TAB -->
+        <div id="viewProfile" class="view-section hidden animate-fade-in">
+
+            <!-- Active Card -->
+            <div id="profileDataDisplay" class="profile-card hidden">
+                <div class="card-content">
+                    <div class="card-header">
+                        <div class="icon-square">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <div class="card-info">
+                            <span class="label">Active Resume</span>
+                            <p id="currentResumeNameProfile" class="filename">resume.pdf</p>
+                        </div>
+                    </div>
+                    <div class="card-skills">
+                        <span class="label-small">EXTRACTED SKILLS</span>
+                        <div id="profileSkillsTags" class="skills-scroll">
+                            <!-- Skills -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-section">
+                <input type="file" id="profileResumeInput" accept=".pdf,.txt,.png,.jpg" class="hidden" />
+                <label for="profileResumeInput" id="profileUploadArea" class="upload-area">
+                    <div class="upload-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                    </div>
+                    <span id="profileUploadText" class="upload-text">Upload New Resume</span>
+                    <span class="upload-subtext">Supports PDF or Image (Max 4MB)</span>
+                </label>
+
+                <!-- Loading -->
+                <div id="profileLoading" class="loading-state hidden">
+                    <div class="spinner-small"></div>
+                    <p>Extracting profile data...</p>
+                </div>
+
+                <!-- Error -->
+                <div id="profileError" class="error-msg hidden"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
